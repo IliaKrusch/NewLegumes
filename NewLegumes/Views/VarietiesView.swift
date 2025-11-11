@@ -6,11 +6,38 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct VarietiesView: View {
+	@Environment(\.modelContext) var modelContext
+	@Query var varieties : [VarietyModel]
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+		List {
+			ForEach(varieties) { variety in
+				NavigationLink(value : variety) {
+					Text(variety.name)
+					
+				}
+			 }
+			.onDelete(perform: deleteVariety)
+		 }
     }
+	init(searchString: String = "") {
+		_varieties = Query(filter : #Predicate {
+			variety in
+			if searchString.isEmpty {
+				true
+			} else {	variety.name.localizedStandardContains(searchString)
+				}
+		})
+		
+	}
+	func deleteVariety(at offsets: IndexSet) {
+		for offset in offsets {
+			let variety = varieties[offset]
+			modelContext.delete(variety)
+		}
+	}
 }
 
 #Preview {
