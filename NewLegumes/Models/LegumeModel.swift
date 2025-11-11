@@ -9,7 +9,7 @@ import Foundation
 import SwiftData
 
 @Model
-class Legume{
+class LegumeModel{
 	var name: String
 	var family: String
 	var nitrogenNeeded : Int

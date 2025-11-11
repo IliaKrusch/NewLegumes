@@ -22,14 +22,17 @@ struct VarietiesView: View {
 			.onDelete(perform: deleteVariety)
 		 }
     }
-	init(searchString: String = "") {
+	init(searchString: String = "",sortOrder: [SortDescriptor<VarietyModel>] = []) {
 		_varieties = Query(filter : #Predicate {
 			variety in
 			if searchString.isEmpty {
 				true
-			} else {	variety.name.localizedStandardContains(searchString)
+			} else {
+				variety.name.localizedStandardContains(searchString)
+	//			|| variety.legume.name.localizedStandardContains(searchString)
+				|| variety.opinion.localizedStandardContains(searchString)
 				}
-		})
+		},sort: sortOrder)
 		
 	}
 	func deleteVariety(at offsets: IndexSet) {
@@ -41,5 +44,5 @@ struct VarietiesView: View {
 }
 
 #Preview {
-    VarietiesView()
+//    VarietiesView()
 }

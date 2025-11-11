@@ -8,25 +8,43 @@ import SwiftData
 import SwiftUI
 
 struct ContentView: View {
-	@Query var variety : [VarietyModel]
+	@Environment(\.modelContext) var modelContext
+	@State private var path = NavigationPath()
+	@State private var sortOrder = [SortDescriptor(\VarietyModel.name)]
+	@State private var searchText = ""
     var body: some View {
-       NavigationStack {
-		   List {
-			   ForEach(variety) { specy in
-				   NavigationLink(value : specy) {
-					   Text(specy.name)
-					   
-				   }
-				}
-			}
+		NavigationStack(path : $path){
+			VarietiesView(searchString: searchText,sortOrder: sortOrder)
 		   .navigationTitle("Variétés")
 		   .navigationDestination(for: VarietyModel.self) {
-			   specy in
-			   Text(specy.name)
+			   variety in
+			   EditVarietyView(variety: variety,navigationPath: $path)
+		   }
+			
+		   .toolbar {
+			   Menu("Sort",systemImage: "arrow.up.arrow.down") {
+				 Picker("sort",selection: $sortOrder) {
+					   Text("Variétés A-Z")
+						 .tag([SortDescriptor(\VarietyModel.name)])
+					   Text("Variétés Z-A")
+						 .tag([SortDescriptor(\VarietyModel.name,order: .reverse)])
+				   }
+			   }
+			   Button("Add variety", systemImage: "plus", action: addVariety)
 			   
 		   }
+		   .searchable(text: $searchText)
 		}
 	}
+	func addVariety() {
+		let variety = VarietyModel( name: "",opinion: "")
+		modelContext.insert(variety)
+		path.append(variety)
+	}
+	
+	
+	
+	
 }
 
 
