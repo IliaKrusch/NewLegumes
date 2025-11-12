@@ -57,6 +57,7 @@ struct EditVarietyView: View {
 		.toolbar {
 			ToolbarItem(placement: .topBarLeading) {
 				Button("Annuler") {
+					
 						dismiss()
 				}
 			}
@@ -80,6 +81,7 @@ struct EditVarietyView: View {
 		navigationPath.append(legume)
 		
 	}
+	
 }
 
 //#Preview {
